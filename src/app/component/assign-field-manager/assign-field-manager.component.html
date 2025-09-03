@@ -1,0 +1,110 @@
+<div class="container-fluid py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-success text-white">
+          <h3 class="mb-0">
+            <i class="fas fa-user-cog me-2"></i>
+            Assign Field Manager to Organization
+          </h3>
+        </div>
+        <div class="card-body p-4">
+          
+
+          <form (ngSubmit)="assignFieldManager()" #assignmentForm="ngForm">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="userSelect" class="form-label fw-bold">
+                  <i class="fas fa-user me-2"></i>Select Field Manager
+                </label>
+                <select 
+                  id="userSelect" 
+                  class="form-select form-select-lg" 
+                  [(ngModel)]="selectedUserId" 
+                  name="selectedUserId"
+                  required>
+                  <option [ngValue]="null" disabled selected>-- Choose a Field Manager --</option>
+                  <option *ngFor="let user of users" [ngValue]="user.id">
+                    {{ user.first_name }} {{ user.last_name }} 
+                    <span class="text-muted">({{ user.username }})</span>
+                  </option>
+                </select>
+                <div class="form-text">
+                  <i class="fas fa-info-circle me-1"></i>
+                  Only users with FIELD_MANAGER role are displayed
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="organizationSelect" class="form-label fw-bold">
+                  <i class="fas fa-building me-2"></i>Select Organization
+                </label>
+                <select 
+                  id="organizationSelect" 
+                  class="form-select form-select-lg" 
+                  [(ngModel)]="selectedOrganizationId" 
+                  name="selectedOrganizationId"
+                  required>
+                  <option [ngValue]="null" disabled selected>-- Choose an Organization --</option>
+                  <option *ngFor="let org of organizations" [ngValue]="org.id">
+                    {{ org.org_name }}
+                    <span class="text-muted">({{ org.org_email }})</span>
+                  </option>
+                </select>
+                <div class="form-text">
+                  <i class="fas fa-info-circle me-1"></i>
+                  Select the organization to assign the field manager to
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+              <button 
+                type="button" 
+                class="btn btn-outline-secondary btn-lg me-md-2" 
+                (click)="selectedUserId = null; selectedOrganizationId = null">
+                <i class="fas fa-undo me-2"></i>Reset
+              </button>
+              <button 
+                type="submit" 
+                class="btn btn-success btn-lg" 
+                [disabled]="loading || !selectedUserId || !selectedOrganizationId"
+                [class.btn-primary]="success && !loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                <i *ngIf="!loading && !success" class="fas fa-save me-2"></i>
+                <i *ngIf="!loading && success" class="fas fa-check me-2"></i>
+                {{ loading ? 'Assigning...' : (success ? 'Assigned!' : 'Assign Field Manager') }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Statistics Card -->
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <div class="card border-0 bg-light">
+            <div class="card-body text-center">
+              <h5 class="card-title text-success">
+                <i class="fas fa-user-cog me-2"></i>Available Field Managers
+              </h5>
+              <h2 class="text-success mb-0">{{ users.length }}</h2>
+              <small class="text-muted">Field managers ready for assignment</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 bg-light">
+            <div class="card-body text-center">
+              <h5 class="card-title text-info">
+                <i class="fas fa-building me-2"></i>Available Organizations
+              </h5>
+              <h2 class="text-info mb-0">{{ organizations.length }}</h2>
+              <small class="text-muted">Organizations available for field managers</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

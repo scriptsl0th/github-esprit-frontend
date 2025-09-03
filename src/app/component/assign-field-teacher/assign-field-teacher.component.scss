@@ -1,0 +1,176 @@
+// Custom styles for assign-field-teacher component
+.card {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+  }
+}
+
+.card-header {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border-bottom: none;
+  
+  h3 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+}
+
+.form-select {
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+  
+  &:hover {
+    border-color: #007bff;
+  }
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:disabled {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.alert {
+  border-radius: 8px;
+  border: none;
+  
+  &.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+  }
+  
+  &.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+  }
+}
+
+.form-label {
+  color: #495057;
+  font-size: 0.95rem;
+  
+  i {
+    color: #007bff;
+  }
+}
+
+.form-text {
+  font-size: 0.85rem;
+  color: #6c757d;
+  
+  i {
+    color: #007bff;
+  }
+}
+
+// Statistics cards
+.card.bg-light {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    
+    i {
+      font-size: 1.1rem;
+    }
+  }
+  
+  h2 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Loading spinner
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem !important;
+  }
+  
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .form-select-lg {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+// Animation for alerts
+.alert {
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Custom focus styles
+.form-select:focus,
+.btn:focus {
+  outline: none;
+}
+
+// Enhanced button states
+.btn-primary {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  border: none;
+  
+  &:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+  }
+  
+  &:disabled {
+    background: linear-gradient(135deg, #6c757d 0%, #545b62 100%);
+  }
+}
+
+.btn-outline-secondary {
+  border: 2px solid #6c757d;
+  color: #6c757d;
+  
+  &:hover {
+    background: #6c757d;
+    border-color: #6c757d;
+    color: white;
+  }
+}
